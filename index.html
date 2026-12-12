@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>इन्स्टाग्राम खात्याचे नाव बदलणे</title>
+<meta name="claude:search" content="A Marathi step-by-step animated walkthrough, played like a video with captions and optional voice, showing district health officers how to change an Instagram account's username, name, bio and profile logo on Instagram, Facebook and YouTube. A phone mock-up shows each tap and typed word. Below it is a completion form officers fill in once they have finished the change.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#170b10);--soft:light-dark(#fdf0f3,#24121a);--ink:light-dark(#1d1416,#f7ecef);--mut:light-dark(#6b5a60,#c3aab3);
+--red:#c8174a;--red2:light-dark(#a3103b,#ff5c86);--line:light-dark(#ecd9de,#3a2229);--ok:light-dark(#137a3a,#4fd486);--card:light-dark(#fff,#1f1016)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+.w{max-width:1240px;margin:auto;padding:0 18px}
+header{background:var(--red);color:#fff;padding:22px 0 26px}
+header .w{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+header img{width:64px;height:64px;border-radius:50%;background:#fff;flex:none}
+header h1{font-size:clamp(28px,5vw,46px);font-weight:800}
+header p{margin:4px 0 0;opacity:.92}
+.dist{margin-left:auto;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.dist input{font:600 17px Mukta,sans-serif;padding:10px 12px;border-radius:10px;border:0;width:200px;min-height:44px}
+/* player */
+.player{background:var(--soft);border-bottom:1px solid var(--line)}
+.stage{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:28px;align-items:center;padding:26px 0 14px;min-height:640px}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr);min-height:0;gap:16px}.cap{order:-1}}
+.cap .chap{color:var(--red2);font-weight:800;font-size:15px}
+.cap h2{font-size:clamp(26px,3.6vw,40px);font-weight:800;margin:4px 0 12px}
+.cap .say{font-size:clamp(18px,2vw,22px);line-height:1.55;max-width:62ch}
+.cap .say b{color:var(--red2)}
+.code{font-family:ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);padding:1px 7px;border-radius:6px;font-size:.92em;white-space:nowrap}
+.cardstage{grid-column:1/-1}
+/* phone */
+.phone{width:300px;max-width:100%;margin:auto;aspect-ratio:300/600;border:10px solid #1b1b1d;border-radius:38px;background:#fff;color:#111;position:relative;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px;box-shadow:0 20px 50px rgb(120 10 40 / .25)}
+.sb{height:26px;display:flex;justify-content:space-between;padding:6px 18px 0;font-size:11px;font-weight:600}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-weight:700;font-size:15px;border-bottom:1px solid #eee}
+.hd .dn{color:#0a7cff;font-size:14px}
+.nav{position:absolute;left:0;right:0;bottom:0;height:46px;border-top:1px solid #eee;display:flex;justify-content:space-around;align-items:center;background:#fff;font-size:17px;color:#222}
+.me{width:24px;height:24px;border-radius:50%;background:#ccc;border:2px solid #222;overflow:hidden}
+.me img,.av img{width:100%;height:100%;display:block}
+.prof{padding:12px 14px}
+.prow{display:flex;gap:14px;align-items:center}
+.av{width:74px;height:74px;border-radius:50%;background:#e4e4e4;flex:none;overflow:hidden;display:grid;place-items:center;color:#999;font-size:28px}
+.stats{display:flex;gap:12px;font-size:12px;text-align:center}.stats b{display:block;font-size:14px}
+.pn{font-weight:700;margin-top:10px}.pb{font-size:12.5px;color:#333}
+.btn{border:1px solid #ddd;background:#efefef;border-radius:8px;text-align:center;padding:6px;font-weight:600;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:12px}.grid i{aspect-ratio:1;background:#eee}
+.fld{margin:0 14px;padding:8px 0;border-bottom:1px solid #eee}
+.fld small{color:#888;display:block;font-size:11px}
+.fld .v{min-height:19px;font-size:14px;word-break:break-all}
+.fld.f .v::after{content:"|";color:#0a7cff;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.stl{margin:6px 14px;font-size:12px;min-height:18px}.stl.ok{color:#11883f}.stl.no{color:#d21c2c}
+.chg{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px}.chg .av{width:62px;height:62px}.chg span{color:#0a7cff;font-weight:600}
+.kb{position:absolute;left:0;right:0;bottom:0;background:#d3d6dc;padding:6px 3px 10px;display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.kb i{background:#fff;border-radius:4px;height:30px;font-style:normal;display:grid;place-items:center;font-size:12px;color:#333}
+.kb i.wide{grid-column:span 6}.kb i.k2{grid-column:span 2}
+.shade{position:absolute;inset:0;background:rgb(0 0 0 / .35)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;padding:10px 0 18px}
+.sheet div{padding:12px 18px;font-size:14px}.sheet div:first-child{font-weight:700;text-align:center;border-bottom:1px solid #eee}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.gal i{aspect-ratio:1;background:#d9d9d9}.gal i:nth-child(3n){background:#c7cdd4}.gal img{width:100%;aspect-ratio:1;display:block;object-fit:cover}
+.cover{height:96px;background:linear-gradient(135deg,#3b5998,#7b9be0)}
+.fbpic{width:84px;height:84px;border-radius:50%;border:4px solid #fff;margin:-44px 0 0 14px;overflow:hidden;background:#ddd}
+.menu{position:absolute;left:24px;right:24px;top:210px;background:#fff;border-radius:12px;box-shadow:0 8px 30px rgb(0 0 0 / .3);overflow:hidden}
+.menu div{padding:12px 14px;border-bottom:1px solid #eee;font-size:14px}
+.ytbar{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-weight:800}
+.ytbar b{color:#e00}
+.hl{outline:3px solid var(--red);outline-offset:2px;border-radius:6px}
+.tap{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgb(200 23 74 / .35);border:3px solid #c8174a;pointer-events:none;opacity:0;transform:scale(.4);transition:opacity .25s,transform .25s}
+.tap.on{opacity:1;transform:scale(1);animation:pulse 1.1s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgb(200 23 74 / .6)}100%{box-shadow:0 0 0 18px rgb(200 23 74 / 0)}}
+/* cards in stage */
+.cd{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgb(120 10 40 / .08)}
+.rv{opacity:.12;transform:translateY(6px);transition:opacity .45s,transform .45s}.rv.on{opacity:1;transform:none}
+.items{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.items li{display:flex;gap:12px;align-items:flex-start;font-size:18px}
+.items li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--red);margin-top:9px}
+.cmp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr);gap:8px 14px;font-size:16px;align-items:center}
+.cmp .h{font-size:13px;color:var(--mut);font-weight:600}
+.cmp s{color:var(--mut)}
+.cmp strong{color:var(--red2)}
+.big{font:800 clamp(30px,6vw,60px)/1.1 ui-monospace,Menlo,monospace;display:flex;flex-wrap:wrap;gap:4px 2px;align-items:baseline}
+.big span{padding:2px 8px;border-radius:10px}
+.big .a{background:var(--soft)}.big .b{background:var(--red);color:#fff}.big .c{background:var(--soft)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.cmp{font-size:14px}}
+.opt{border:2px solid var(--line);border-radius:14px;padding:14px}
+.opt b{display:block;color:var(--red2)}
+.opt .code{font-size:17px}
+.logo-row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.logo-row img{width:160px;border-radius:14px;border:1px solid var(--line);background:#fff}
+.no li::before{background:#888;border-radius:2px;width:12px;height:3px;margin-top:13px}
+.chk li::before{content:"✓";background:none;color:var(--ok);font-weight:800;width:auto;height:auto;margin:0}
+.prob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 18px;font-size:15.5px}
+.prob b{color:var(--red2)}
+@media(max-width:600px){.prob{grid-template-columns:minmax(0,1fr)}.prob span{margin-bottom:8px}}
+/* controls */
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0 20px}
+.ctl button{font:600 16px Mukta,sans-serif;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.ctl button.pri{background:var(--red);color:#fff;border-color:var(--red);min-width:120px}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red2);outline-offset:2px}
+.ctl .cnt{margin-left:auto;color:var(--mut);font-size:15px}
+.bar{display:flex;gap:4px;height:8px}
+.bar i{flex:1;background:var(--line);border-radius:4px;overflow:hidden;cursor:pointer}
+.bar i b{display:block;height:100%;width:0;background:var(--red)}
+.vnote{font-size:13px;color:var(--mut);width:100%}
+/* chapters */
+.chs{display:flex;gap:8px;overflow-x:auto;padding:16px 0;scroll-snap-type:x proximity}
+.chs button{flex:none;font:600 15px Mukta,sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chs button.cur{border-color:var(--red);color:var(--red2)}
+/* form */
+section{padding:44px 0}
+.fh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:36px}
+@media(max-width:820px){.fh{grid-template-columns:minmax(0,1fr)}}
+.fh h2{font-size:clamp(28px,4vw,42px);font-weight:800}
+form{display:grid;gap:16px}
+label{font-weight:600;font-size:15px;display:grid;gap:5px}
+label small{font-weight:400;color:var(--mut)}
+input,select,textarea{font:16px Mukta,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;width:100%}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0}
+legend{font-weight:800;padding:0 6px}
+.cb{display:flex;gap:10px;align-items:center;font-weight:400;font-size:16px;min-height:40px;grid-template-columns:none}
+.cb input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--red)}
+.send{font:800 18px Mukta,sans-serif;background:var(--red);color:#fff;border:0;border-radius:12px;min-height:52px;cursor:pointer}
+.send:disabled{opacity:.6}
+.msg{padding:14px 16px;border-radius:12px;display:none}
+.msg.on{display:block}.msg.ok{background:light-dark(#e6f6ec,#11301d)}.msg.err{background:light-dark(#fdeaea,#3a1414)}
+.msg a{color:var(--red2);font-weight:600}
+.note{font-size:14px;color:var(--mut)}
+#admin{display:none;border-top:1px solid var(--line)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600}
+footer{background:var(--red);color:#fff;padding:22px 0;font-size:15px}
+footer a{color:#fff}
+@media(prefers-reduced-motion:reduce){.rv,.tap{transition:none}.tap.on{animation:none}.fld.f .v::after{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<img id="hlogo" alt="सार्वजनिक आरोग्य विभाग लोगो">
+<div><h1>इन्स्टाग्राम खात्याचे नाव बदलणे</h1>
+<p>जिल्हा आरोग्य खात्यांसाठी टप्प्याटप्प्याने व्हिडिओ मार्गदर्शक · सुमारे १५ मिनिटे</p></div>
+<label class="dist" for="dIn">तुमचा जिल्हा (इंग्रजीत)
+<input id="dIn" value="Pune" autocomplete="off" placeholder="उदा. Nashik"></label>
+</div></header>
+
+<div class="player"><div class="w">
+<div class="chs" id="chs"></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="bar" id="bar"></div>
+<div class="ctl">
+<button id="prev" aria-label="मागील पायरी">◀</button>
+<button id="play" class="pri">▶ सुरू करा</button>
+<button id="next" aria-label="पुढील पायरी">▶▶</button>
+<button id="voice" aria-pressed="false">🔊 मराठी आवाज</button>
+<button id="spd">गती 1×</button>
+<span class="cnt" id="cnt"></span>
+<span class="vnote" id="vnote">वर तुमच्या जिल्ह्याचे नाव टाइप करा — व्हिडिओमधील उदाहरणे आपोआप तुमच्या जिल्ह्याची होतील. ← → बाणांनीही पुढे-मागे जाता येते.</span>
+</div>
+</div></div>
+
+<section id="form"><div class="w fh">
+<div>
+<h2>काम पूर्ण झाले? येथे नोंद करा</h2>
+<p>युजरनेम, नाव, बायो आणि तिन्ही ॲप्सवरील लोगो बदलून झाल्यावर हा फॉर्म भरा. 3M टीम प्रत्येक जिल्ह्याची नोंद तपासेल.</p>
+<p class="note">एकाच जिल्ह्यासाठी पुन्हा पाठवल्यास नवीन ओळ जोडली जाते; शेवटची नोंद ग्राह्य धरली जाईल.</p>
+<p class="note">अडचण आल्यास स्क्रीनशॉट आणि जिल्ह्याचे नाव 3M टीमला पाठवा: <b>hardik@the3m.xyz</b></p>
+</div>
+<form id="f" novalidate>
+<div class="two">
+<label>तुमचे नाव<input id="fName" required autocomplete="name"></label>
+<label>पद<input id="fRole" placeholder="उदा. DEMO"></label>
+</div>
+<div class="two">
+<label>जिल्हा<input id="fDist" required></label>
+<label>मोबाइल क्रमांक <small>(ऐच्छिक)</small><input id="fPhone" inputmode="tel" autocomplete="tel"></label>
+</div>
+<div class="two">
+<label>नवीन युजरनेम<input id="fUser" required placeholder="health.pune" autocapitalize="none" spellcheck="false"></label>
+<label>कोणता पर्याय मिळाला?
+<select id="fOpt"><option value="1">पहिला · health.जिल्हा</option><option value="2">दुसरा · healthजिल्हा</option><option value="3">तिसरा · health_जिल्हा</option><option value="none">तिन्ही उपलब्ध नाहीत</option></select></label>
+</div>
+<fieldset><legend>काय पूर्ण झाले?</legend>
+<label class="cb"><input type="checkbox" id="cU">युजरनेम बदलले</label>
+<label class="cb"><input type="checkbox" id="cN">नाव बदलले (Health Department + जिल्हा)</label>
+<label class="cb"><input type="checkbox" id="cB">बायो बदलला (Official handle of Health Department + जिल्हा)</label>
+<label class="cb"><input type="checkbox" id="cI">इन्स्टाग्राम प्रोफाइल फोटो = लोगो</label>
+<label class="cb"><input type="checkbox" id="cF">फेसबुक प्रोफाइल फोटो = लोगो</label>
+<label class="cb"><input type="checkbox" id="cY">युट्यूब प्रोफाइल फोटो = लोगो</label>
+<label class="cb"><input type="checkbox" id="cC">अंतिम तपासणी यादी पूर्ण तपासली</label>
+</fieldset>
+<label>अडचण किंवा टिप्पणी <small>(ऐच्छिक)</small><textarea id="fNote" rows="3"></textarea></label>
+<button class="send" id="send" type="submit">नोंद पाठवा</button>
+<div class="msg" id="msg" role="status"></div>
+</form>
+</div></section>
+
+
+
+<footer><div class="w">3M · सार्वजनिक आरोग्य विभाग, महाराष्ट्र यांच्यासाठी मार्गदर्शक (मसुदा, १२ डिसेंबर २०२६). प्रश्नांसाठी: hardik@the3m.xyz</div></footer>
+
+<script>
+{
+const LOGO="data:image/jpeg;base64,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";
+document.getElementById('hlogo').src=LOGO;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const OLD={u:'mahahealthiec',n:'Maha Health IEC',b:'आरोग्य हीच खरी संपत्ती'};
+let D='Pune';
+const V=()=>{const d=D.trim()||'Pune',l=d.toLowerCase().replace(/[^a-z]/g,'');return{d,l,u:'health.'+l,u2:'health'+l,u3:'health_'+l,n:'Health Department '+d,b:'Official handle of Health Department '+d}};
+const fill=s=>{const v=V();return s.replace(/\{(\w+)\}/g,(m,k)=>v[k]??m)};
+const C=t=>`<span class="code">${t}</span>`;
+
+const CH=['सुरुवात','काय बदलायचे','नावाचा नियम','युजरनेम बदला','नाव बदला','बायो बदला','प्रोफाइल फोटो','अंतिम तपासणी'];
+
+/* scenes: c = chapter, t = title, say = narration (also spoken), card(v) or ui */
+const S=[
+{c:0,t:'नमस्कार!',say:'या व्हिडिओमध्ये आपण जिल्हा आरोग्य विभागाच्या इन्स्टाग्राम खात्याचे <b>युजरनेम, नाव, बायो</b> आणि <b>प्रोफाइल फोटो</b> कसे बदलायचे ते टप्प्याटप्प्याने पाहू. सर्व जिल्ह्यांची खाती एकसारखी दिसावीत हा उद्देश आहे. संपूर्ण काम सुमारे पंधरा मिनिटांचे आहे. एक पायरी पूर्ण करा, मगच पुढची.',
+ card:v=>`<div class="cd logo-row"><img src="${LOGO}" alt="लोगो"><div><h3 style="font-size:28px">एकाच नियमाने, सर्व जिल्हे</h3><p class="rv">${C('@'+v.u)} · ${esc(v.n)}</p><p class="rv">युजरनेम → नाव → बायो → फोटो</p></div></div>`},
+{c:0,t:'सुरुवात करण्यापूर्वी हे तयार ठेवा',say:'इंटरनेट चालू असलेला फोन, ज्यात इन्स्टाग्राम आहे. <b>जिल्हा खात्याचे लॉगिन</b> — तुमचे वैयक्तिक खाते नव्हे; लॉगिन नसेल तर सोशल मीडिया प्रभारींना विचारा. फोनमध्ये सेव्ह केलेली <b>लोगोची फाइल</b>. आणि बायोमध्ये टाइप करायची ओळ.',
+ card:v=>`<div class="cd"><ul class="items"><li class="rv">📱 फोन — इन्स्टाग्राम इन्स्टॉल केलेला, इंटरनेट चालू</li><li class="rv">जिल्हा खात्याचे लॉगिन (वैयक्तिक खाते नाही)</li><li class="rv">विभागाच्या लोगोची फाइल फोनमध्ये (नसल्यास 3M टीमकडून मागवा)</li><li class="rv">बायोची ओळ: ${C(esc(v.b))}</li><li class="rv">हे मार्गदर्शक दुसऱ्या स्क्रीनवर किंवा छापील</li></ul></div>`},
+{c:1,t:'चार गोष्टी बदलणार',say:'<b>युजरनेम</b> — ज्या नावाने लोक शोधतात. <b>नाव</b> — फोटोखालील ठळक शीर्षक. <b>बायो</b> — नावाखालील ओळ. आणि <b>प्रोफाइल फोटो</b>. पहिल्या तीन गोष्टी इन्स्टाग्राममध्ये एकाच पानावर आहेत. फोटो मात्र इन्स्टाग्राम, फेसबुक आणि युट्यूब तिन्हीवर बदलायचा.',
+ card:v=>`<div class="cd cmp"><span class="h">काय</span><span class="h">आधी (उदाहरण)</span><span class="h">आता</span>
+<b class="rv">युजरनेम</b><s class="rv">@${OLD.u}</s><strong class="rv">@${esc(v.u)}</strong>
+<b class="rv">नाव</b><s class="rv">${OLD.n}</s><strong class="rv">${esc(v.n)}</strong>
+<b class="rv">बायो</b><s class="rv">घोषवाक्य किंवा जुने वाक्य</s><strong class="rv">${esc(v.b)}</strong>
+<b class="rv">फोटो</b><s class="rv">जुना फोटो / जुना लोगो</s><strong class="rv">विभागाचा लोगो — तिन्ही ॲप्सवर</strong></div>`},
+{c:2,t:'नावाचा नियम',say:'युजरनेम नेहमी <b>health</b> या शब्दाने सुरू होते, मग <b>पूर्णविराम</b>, आणि मग तुमच्या जिल्ह्याचे नाव — सर्व <b>छोट्या इंग्रजी अक्षरात</b>, आरोग्य विभागाच्या वेबसाइटवर आहे तसेच स्पेलिंग. नाव नेहमी <b>Health Department</b> आणि नंतर जिल्हा. राज्य खात्यासाठी health.maharashtra आणि Public Health Department Maharashtra.',
+ card:v=>`<div class="cd"><div class="big"><span class="a rv">health</span><span class="b rv">.</span><span class="c rv">${esc(v.l)}</span></div>
+<p class="rv" style="font-size:20px;margin:18px 0 6px">नाव: <b>Health Department</b> ${esc(v.d)}</p>
+<div class="cmp rv" style="margin-top:14px"><span class="h">जिल्हा</span><span class="h">युजरनेम</span><span class="h">नाव</span>
+<span>Pune</span>${C('health.pune')}<span>Health Department Pune</span><span>Nashik</span>${C('health.nashik')}<span>Health Department Nashik</span><span>Gadchiroli</span>${C('health.gadchiroli')}<span>Health Department Gadchiroli</span></div></div>`},
+{c:2,t:'युजरनेम आधीच घेतले असेल तर',say:'इन्स्टाग्रामवर एका युजरनेमचे एकच खाते असते. तुमचे नाव उपलब्ध नसेल तर हे तीन पर्याय <b>याच क्रमाने</b> वापरा आणि जो पहिला चालेल तिथे थांबा. स्पेस, कॅपिटल अक्षरे, शेवटी आकडे किंवा वर्ष टाकू नका. तिन्ही उपलब्ध नसतील तर थांबा आणि 3M टीमला कळवा.',
+ card:v=>`<div class="cd"><div class="opts"><div class="opt rv"><b>पहिला</b>health पूर्णविराम जिल्हा<br>${C(esc(v.u))}</div><div class="opt rv"><b>दुसरा</b>पूर्णविराम न देता<br>${C(esc(v.u2))}</div><div class="opt rv"><b>तिसरा</b>अंडरस्कोअरसह<br>${C(esc(v.u3))}</div></div>
+<p class="rv note" style="margin-top:14px">फक्त छोटी अक्षरे, आकडे, पूर्णविराम (.) आणि अंडरस्कोअर (_) चालतात.</p></div>`},
+/* username */
+{c:3,t:'पायरी १ · इन्स्टाग्राम उघडा',say:'फोनवर <b>इन्स्टाग्राम</b> ॲप उघडा. जिल्हा खात्याने लॉग इन केलेले आहे याची खात्री करा.',ui:{s:'home'}},
+{c:3,t:'पायरी २ · प्रोफाइल फोटोवर टॅप करा',say:'खाली <b>उजव्या कोपऱ्यातील</b> तुमच्या प्रोफाइल फोटोवर टॅप करा. तुमचे खाते पान उघडेल.',ui:{s:'home',tap:'navme'}},
+{c:3,t:'पायरी ३ · Edit profile',say:'बायोच्या अगदी खाली असलेल्या <b>Edit profile</b> या बटणावर टॅप करा.',ui:{s:'prof',p:OLD,tap:'editbtn'}},
+{c:3,t:'पायरी ४ · Username वर टॅप करा',say:'<b>Username</b> या ओळीवर टॅप करा. कीबोर्ड उघडेल.',ui:{s:'edit',f:{name:OLD.n,username:OLD.u,bio:OLD.b},tap:'username'}},
+{c:3,t:'पायरी ५ · जुने युजरनेम खोडा',say:'बॉक्सच्या शेवटी टॅप करा आणि डिलीट बटणाने <b>जुने युजरनेम पूर्ण खोडा</b>.',ui:{s:'edit',f:{name:OLD.n,username:OLD.u,bio:OLD.b},foc:'username',type:['username',OLD.u,''],kb:1}},
+{c:3,t:'पायरी ६ · नवीन युजरनेम टाइप करा',say:'नवीन युजरनेम <b>छोट्या अक्षरात</b> टाइप करा: <span class="code">{u}</span>',ui:{s:'edit',f:{name:OLD.n,username:'',bio:OLD.b},foc:'username',type:['username','','{u}'],kb:1}},
+{c:3,t:'पायरी ७ · खालची ओळ वाचा',say:'बॉक्सखालील ओळ वाचा. <b>हिरवी टिक</b> म्हणजे नाव उपलब्ध आहे.',ui:{s:'edit',f:{name:OLD.n,username:'{u}',bio:OLD.b},foc:'username',st:'ok',hl:'stl'}},
+{c:3,t:'नाव उपलब्ध नसेल तर?',say:'लाल खूण आणि <b>Username not available</b> दिसले, तर दुसरा पर्याय वापरा: <span class="code">{u2}</span>, आणि तोही नसेल तर <span class="code">{u3}</span>.',ui:{s:'edit',f:{name:OLD.n,username:'{u}',bio:OLD.b},foc:'username',st:'no',hl:'stl'}},
+{c:3,t:'पायरी ८ · Done',say:'वर उजवीकडे <b>Done</b> वर टॅप करा. काही फोनवर ही टिकची खूण (✓) असते.',ui:{s:'edit',f:{name:OLD.n,username:'{u}',bio:OLD.b},st:'ok',tap:'done'}},
+{c:3,t:'पायरी ९ · तपासा',say:'खाते पानावर परत जा आणि वर <b>नवीन युजरनेम</b> दिसते का ते तपासा.',ui:{s:'prof',p:{u:'{u}',n:OLD.n,b:OLD.b},hl:'pu'}},
+/* name */
+{c:4,t:'Name वर टॅप करा',say:'पुन्हा <b>Edit profile</b> उघडा आणि Username च्या अगदी वरची <b>Name</b> ही ओळ टॅप करा.',ui:{s:'edit',f:{name:OLD.n,username:'{u}',bio:OLD.b},tap:'name'}},
+{c:4,t:'नवीन नाव टाइप करा',say:'जुने नाव खोडा आणि <b>Health Department</b>, स्पेस, मग तुमचा जिल्हा टाइप करा: <span class="code">{n}</span>',ui:{s:'edit',f:{name:OLD.n,username:'{u}',bio:OLD.b},foc:'name',type:['name',OLD.n,'{n}'],kb:1}},
+{c:4,t:'Done आणि तपासा',say:'<b>Done</b> वर टॅप करा आणि फोटोखालील नाव तपासा. इथे <b>अधिकाऱ्याचे स्वतःचे नाव कधीही लिहू नका</b> — खाते विभागाचे आहे, व्यक्तीचे नाही.',ui:{s:'prof',p:{u:'{u}',n:'{n}',b:OLD.b},hl:'pn'}},
+/* bio */
+{c:5,t:'Bio बॉक्स उघडा',say:'Edit profile मध्ये Username च्या खालच्या <b>Bio</b> बॉक्सवर टॅप करा आणि त्यात आधी लिहिलेले <b>सर्व खोडा</b>.',ui:{s:'edit',f:{name:'{n}',username:'{u}',bio:OLD.b},foc:'bio',tap:'bio',type:['bio',OLD.b,''],kb:1}},
+{c:5,t:'बायो टाइप करा',say:'हे वाक्य टाइप करा: <span class="code">{b}</span> — फक्त शेवटी तुमच्या जिल्ह्याचे नाव.',ui:{s:'edit',f:{name:'{n}',username:'{u}',bio:''},foc:'bio',type:['bio','','{b}'],kb:1}},
+{c:5,t:'Done आणि बायो वाचा',say:'<b>Done</b> वर टॅप करा आणि नावाखालील बायो वाचा. राज्य खात्यासाठी: Official handle of Public Health Department Maharashtra.',ui:{s:'prof',p:{u:'{u}',n:'{n}',b:'{b}'},hl:'pb'}},
+/* photo */
+{c:6,t:'एक लोगो, तीन ॲप्स',say:'प्रत्येक खात्यावर <b>हाच लोगो</b> हवा — इन्स्टाग्राम, फेसबुक आणि युट्यूबवर. फोटो आधीच हाच लोगो असेल, तर त्या खात्यावर काहीही बदलू नका.',
+ card:v=>`<div class="cd logo-row"><img src="${LOGO}" alt="विभागाचा लोगो"><ul class="items no"><li class="rv">हीच फाइल वापरा — पोस्टर, बॅनर किंवा स्क्रीनचा फोटो काढू नका</li><li class="rv">दुसऱ्या खात्याचा किंवा वेबसाइटचा स्क्रीनशॉट घेऊ नका</li><li class="rv">लोगोवर मजकूर टाकू नका, जुना लोगो वापरू नका</li><li class="rv">क्रॉप करताना पूर्ण चौकोनी लोगो वर्तुळात ठेवा, झूम करू नका</li></ul></div>`},
+{c:6,t:'इन्स्टाग्राम · Change profile photo',say:'Edit profile मध्ये सर्वात वर <b>Change profile photo</b> वर टॅप करा.',ui:{s:'edit',f:{name:'{n}',username:'{u}',bio:'{b}'},tap:'chg'}},
+{c:6,t:'इन्स्टाग्राम · New profile photo',say:'आता <b>New profile photo</b> निवडा.',ui:{s:'sheet',f:{name:'{n}',username:'{u}',bio:'{b}'},tap:'newp'}},
+{c:6,t:'इन्स्टाग्राम · गॅलरीतून लोगो',say:'गॅलरीतून <b>लोगो</b> निवडा, पूर्ण लोगो वर्तुळात दिसेल असे ठेवा आणि <b>Done</b> वर टॅप करा.',ui:{s:'gal',tap:'glogo'}},
+{c:6,t:'फेसबुक पेज',say:'जिल्ह्याचे <b>फेसबुक पेज</b> उघडा, वरच्या पेज फोटोवर टॅप करा, <b>Edit profile picture</b> निवडा, गॅलरीतून लोगो निवडा आणि सेव्ह करा.',ui:{s:'fb',tap:'fbedit'}},
+{c:6,t:'युट्यूब चॅनल',say:'युट्यूब ॲप उघडा, वर उजवीकडे प्रोफाइल फोटोवर टॅप करा. <b>Your Channel</b>, मग <b>EDIT</b>, मग फोटोवर टॅप करा. गॅलरीतून लोगो निवडा आणि <b>SAVE</b> करा.',ui:{s:'yt',tap:'ytedit'}},
+/* final */
+{c:7,t:'तुमचे खाते आता असे दिसेल',say:'वर ठळक अक्षरात <span class="code">{u}</span>, डावीकडे लोगोचा गोल फोटो, खाली नाव <b>{n}</b> आणि त्याखाली बायो.',ui:{s:'prof',p:{u:'{u}',n:'{n}',b:'{b}',logo:1}}},
+{c:7,t:'अंतिम तपासणी',say:'ही यादी तपासा. एखादी ओळ जुळत नसेल, तर त्या भागाकडे परत जा.',
+ card:v=>`<div class="cd"><ul class="items chk"><li class="rv">युजरनेम ${C(esc(v.u))} किंवा दुसरा/तिसरा पर्याय</li><li class="rv">युजरनेममध्ये फक्त छोटी अक्षरे आणि पूर्णविराम किंवा अंडरस्कोअर</li><li class="rv">नाव: ${esc(v.n)}</li><li class="rv">बायो: ${esc(v.b)}</li><li class="rv">खाते पानावर नवीन युजरनेम आणि नवीन नाव एकत्र दिसतात</li><li class="rv">इन्स्टाग्राम, फेसबुक आणि युट्यूब — तिन्हीवर विभागाचा लोगो</li><li class="rv">जुने युजरनेम खाते पानावर कुठेही दिसत नाही</li></ul></div>`},
+{c:7,t:'सामान्य अडचणी',say:'यापैकी काही दिसले तर घाबरू नका. इतर कोणतीही अडचण असेल तर स्क्रीनशॉट घ्या आणि जिल्ह्याच्या नावासह 3M टीमला पाठवा.',
+ card:()=>`<div class="cd prob">
+<b class="rv">“Username not available”</b><span class="rv">दुसरा, मग तिसरा पर्याय वापरा. आकडे किंवा वर्ष टाकू नका.</span>
+<b class="rv">Edit profile सापडत नाही</b><span class="rv">तुम्ही होम फीडवर आहात. आधी खाली उजवीकडील प्रोफाइल फोटोवर टॅप करा.</span>
+<b class="rv">बॉक्समध्ये टाइप होत नाही</b><span class="rv">बॉक्सच्या आत एकदा टॅप करा. तरीही नाही तर ॲप पूर्ण बंद करून पुन्हा उघडा.</span>
+<b class="rv">लॉगिन नाही</b><span class="rv">सोशल मीडिया प्रभारींना विचारा. नवीन खाते बनवू नका, वैयक्तिक खाते बदलू नका.</span>
+<b class="rv">जुने नाव अजून दिसते</b><span class="rv">ॲप पूर्ण बंद करून पुन्हा उघडा; थोडा वेळ जुने नाव दिसू शकते.</span>
+<b class="rv">बायो सेव्ह होत नाही</b><span class="rv">आधीचा मजकूर पूर्ण खोडला का ते पहा (मर्यादा १५० अक्षरे) आणि पुन्हा टाइप करा.</span>
+<b class="rv">लोगो कापलेला / पांढरी कड</b><span class="rv">पाठवलेली फाइल जशीच्या तशी वापरा, क्रॉप करताना झूम करू नका.</span></div>`},
+{c:7,t:'शाब्बास! आता नोंद करा',say:'काम पूर्ण झाल्यावर खालील फॉर्ममध्ये नोंद करा. अडचण आल्यास स्क्रीनशॉट आणि जिल्ह्याचे नाव <b>hardik@the3m.xyz</b> वर पाठवा.',
+ card:()=>`<div class="cd logo-row"><img src="${LOGO}" alt="लोगो"><div><h3 style="font-size:28px">पूर्ण झाले? नोंद करा</h3><p class="rv"><a href="#form" style="color:var(--red2);font-weight:800">फॉर्मकडे जा ↓</a></p></div></div>`}
+];
+
+/* ---------- phone screens ---------- */
+const nav=img=>`<div class="nav"><span>⌂</span><span>⌕</span><span>＋</span><span>▶</span><span class="me" id="navme">${img?`<img src="${LOGO}" alt="">`:''}</span></div>`;
+const sb='<div class="sb"><span>9:41</span><span>▮▮▮ 🔋</span></div>';
+const kb=()=>`<div class="kb">${'qwertyuiop'.split('').map(k=>`<i>${k}</i>`).join('')}${'asdfghjkl.'.split('').map(k=>`<i>${k}</i>`).join('')}<i class="k2">⇧</i>${'zxcvbn'.split('').map(k=>`<i>${k}</i>`).join('')}<i class="k2">⌫</i><i class="k2">123</i><i class="wide">space</i><i class="k2">↵</i></div>`;
+function screen(ui){
+ const f={};for(const k in ui.f||{})f[k]=fill(ui.f[k]);
+ const p={};for(const k in ui.p||{})p[k]=typeof ui.p[k]=='string'?fill(ui.p[k]):ui.p[k];
+ const fld=(id,lab)=>`<div class="fld${ui.foc==id?' f':''}" id="${id}"><small>${lab}</small><div class="v" data-v="${id}">${esc(f[id])}</div></div>`;
+ const edit=()=>`${sb}<div class="hd"><span>Edit profile</span><span class="dn" id="done">Done</span></div><div class="chg" id="chg"><div class="av">${ui.s=='sheet'?'':'👤'}</div><span>Change profile photo</span></div>${fld('name','Name')}${fld('username','Username')}<div class="stl ${ui.st||''}" id="stl">${ui.st=='ok'?'✓ '+esc(f.username)+' is available':ui.st=='no'?'✕ Username not available':''}</div>${fld('bio','Bio')}${ui.kb?kb():''}`;
+ switch(ui.s){
+ case 'home':return `${sb}<div class="hd"><span style="font-family:cursive">Instagram</span><span>♡ ✉</span></div><div style="display:flex;gap:10px;padding:10px 12px">${'1234'.split('').map(()=>'<div class="av" style="width:52px;height:52px;border:2px solid #e1306c"></div>').join('')}</div><div style="padding:0 12px;font-weight:600">post</div><div style="margin:6px 0;aspect-ratio:1;background:#eee"></div>${nav()}`;
+ case 'prof':return `${sb}<div class="hd"><span id="pu" style="padding:0 4px">${esc(p.u)}</span><span>⋯</span></div><div class="prof"><div class="prow"><div class="av">${p.logo?`<img src="${LOGO}" alt="">`:'👤'}</div><div class="stats"><span><b>48</b>posts</span><span><b>2,177</b>followers</span><span><b>232</b>following</span></div></div><div class="pn" id="pn">${esc(p.n)}</div><div class="pb" id="pb">${esc(p.b)}</div><div class="btn" id="editbtn">Edit profile</div><div class="grid">${'<i></i>'.repeat(9)}</div></div>${nav(p.logo)}`;
+ case 'edit':return edit();
+ case 'sheet':return edit()+`<div class="shade"></div><div class="sheet"><div>Change profile photo</div><div id="newp">New profile photo</div><div>Import from Facebook</div><div style="color:#d21c2c">Remove current photo</div></div>`;
+ case 'gal':return `${sb}<div class="hd"><span>Gallery</span><span class="dn">Done</span></div><div class="gal"><i></i><i></i><img id="glogo" src="${LOGO}" alt=""><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>`;
+ case 'fb':return `${sb}<div class="hd"><span style="color:#1877f2">facebook</span><span>⌕</span></div><div class="cover"></div><div class="fbpic"></div><div style="padding:6px 14px"><b style="font-size:16px">${esc(V().n)}</b><br><span style="color:#666">Government organisation</span></div><div class="shade" style="top:0"></div><div class="menu"><div>View profile picture</div><div id="fbedit">Edit profile picture</div><div>Add frame</div></div>`;
+ case 'yt':return `${sb}<div class="ytbar"><span><b>▶</b> YouTube</span><span class="me"></span></div><div style="height:70px;background:#ddd"></div><div style="display:flex;gap:12px;align-items:center;padding:12px 14px"><div class="av" style="width:60px;height:60px"></div><div><b>${esc(V().n)}</b><br><span style="color:#666;font-size:12px">@${esc(V().u)}</span></div></div><div style="display:flex;gap:8px;padding:0 14px"><div class="btn" style="flex:1;margin:0">Manage videos</div><div class="btn" id="ytedit" style="margin:0;padding:6px 14px">EDIT</div></div><div style="padding:16px 14px;color:#666">Your Channel</div>`;
+ }
+}
+
+/* ---------- player ---------- */
+let i=0,el=0,playing=false,last=0,spd=1,voice=false,spoken=false,speechDone=true,cur=null;
+const durOf=s=>Math.max(5.5,s.say.replace(/<[^>]+>/g,'').length*0.075);
+const bar=$('bar'),chs=$('chs'),stage=$('stage');
+bar.innerHTML=S.map((s,k)=>`<i data-k="${k}" title="${esc(s.t)}"><b></b></i>`).join('');
+chs.innerHTML=CH.map((c,k)=>`<button data-c="${k}">${k+1}. ${c}</button>`).join('');
+bar.onclick=e=>{const k=e.target.closest('i')?.dataset.k;if(k!=null)go(+k)};
+chs.onclick=e=>{const c=e.target.closest('button')?.dataset.c;if(c!=null)go(S.findIndex(s=>s.c==c))};
+
+function render(){
+ const s=S[i];
+ const cap=`<div class="cap"><div class="chap">भाग ${s.c+1} · ${CH[s.c]}</div><h2>${fill(s.t)}</h2><div class="say">${fill(s.say)}</div></div>`;
+ if(s.card){stage.innerHTML=`<div class="cardstage" style="display:grid;gap:18px">${cap}${s.card(V())}</div>`}
+ else{stage.innerHTML=`<div class="phone" id="ph">${screen(s.ui)}<div class="tap" id="tap"></div></div>${cap}`;
+  const t=s.ui.tap&&$(s.ui.tap),ph=$('ph');
+  if(t){const a=t.getBoundingClientRect(),b=ph.getBoundingClientRect(),tp=$('tap');tp.style.left=(a.left-b.left-10+a.width/2)+'px';tp.style.top=(a.top-b.top-10+a.height/2)+'px'}
+  if(s.ui.hl&&$(s.ui.hl))$(s.ui.hl).classList.add('hl')}
+ cur={rv:[...stage.querySelectorAll('.rv')],tap:S[i].ui?.tap?$('tap'):null,tv:s.ui?.type&&stage.querySelector(`[data-v="${s.ui.type[0]}"]`)};
+ chs.querySelectorAll('button').forEach(b=>b.classList.toggle('cur',+b.dataset.c==s.c));
+ $('cnt').textContent=`${i+1} / ${S.length}`;
+ [...bar.children].forEach((x,k)=>x.firstChild.style.width=k<i?'100%':'0');
+ tick0();
+}
+function tick0(){
+ const s=S[i],d=durOf(s),p=Math.min(1,el/d);
+ bar.children[i].firstChild.style.width=(p*100)+'%';
+ const n=cur.rv.length;cur.rv.forEach((r,k)=>r.classList.toggle('on',p>=k/(n+.5)*0.85||(!playing&&el==0&&false)||p>=1));
+ if(cur.tap)cur.tap.classList.toggle('on',p>0.18);
+ if(cur.tv){const[,a,b]=s.ui.type,A=fill(a),B=fill(b);let t;
+  if(p<.15)t=A;else if(A&&p<.5)t=A.slice(0,Math.round(A.length*(1-(p-.15)/.35)));else{const q=Math.min(1,(p-(A?.5:.15))/(A?.45:.8));t=B.slice(0,Math.round(B.length*Math.max(0,q)))}
+  cur.tv.textContent=t}
+}
+function loop(ts){
+ if(!playing)return;
+ const dt=last?(ts-last)/1000:0;last=ts;el+=dt*spd;
+ tick0();
+ if(el>=durOf(S[i])&&speechDone){if(i<S.length-1){i++;el=0;render();speak()}else{setPlay(false);el=durOf(S[i]);tick0()}}
+ requestAnimationFrame(loop);
+}
+function go(k){i=Math.max(0,Math.min(S.length-1,k));el=0;render();if(playing)speak();else{showAll()}}
+function showAll(){ /* when paused on a step, show it complete so it can be read */
+ el=durOf(S[i]);tick0();bar.children[i].firstChild.style.width='0';el=0;
+ cur.rv.forEach(r=>r.classList.add('on'));if(cur.tap)cur.tap.classList.add('on');
+ if(cur.tv)cur.tv.textContent=fill(S[i].ui.type[2]);
+}
+function setPlay(v){
+ playing=v;$('play').textContent=v?'❚❚ थांबा':'▶ सुरू करा';
+ if(v){last=0;if(el>=durOf(S[i])&&i==S.length-1){i=0;el=0;render()}speak();requestAnimationFrame(loop)}
+ else{try{speechSynthesis.cancel()}catch(e){}speechDone=true}
+}
+/* voice */
+let mv=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices();mv=vs.find(v=>/^mr/i.test(v.lang))||vs.find(v=>/^hi/i.test(v.lang))||null}catch(e){mv=null}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function speak(){
+ speechDone=true;if(!voice)return;
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(fill(S[i].say).replace(/<[^>]+>/g,'').replace(/\{|\}/g,''));
+  if(mv){u.voice=mv;u.lang=mv.lang}else u.lang='mr-IN';u.rate=Math.min(1.6,0.95*spd);
+  speechDone=false;const me=i;u.onend=u.onerror=()=>{if(me==i)speechDone=true};speechSynthesis.speak(u)}catch(e){speechDone=true}
+}
+$('play').onclick=()=>setPlay(!playing);
+$('next').onclick=()=>go(i+1);$('prev').onclick=()=>go(i-1);
+$('voice').onclick=()=>{voice=!voice;$('voice').setAttribute('aria-pressed',voice);pickVoice();
+ $('vnote').textContent=voice?(mv?(/^mr/i.test(mv.lang)?'मराठी आवाज चालू आहे.':'या फोनवर मराठी आवाज नाही — हिंदी आवाजात देवनागरी वाचन होईल.'):'या उपकरणावर आवाज उपलब्ध नाही — फक्त मजकूर दिसेल.'):'आवाज बंद.';
+ if(playing)speak();else try{speechSynthesis.cancel()}catch(e){}};
+$('spd').onclick=()=>{spd=spd==1?1.5:spd==1.5?0.75:1;$('spd').textContent=`गती ${spd}×`};
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key=='ArrowRight')go(i+1);if(e.key=='ArrowLeft')go(i-1);if(e.key==' '&&e.target==document.body){e.preventDefault();setPlay(!playing)}});
+let dT;$('dIn').oninput=e=>{clearTimeout(dT);dT=setTimeout(()=>{D=e.target.value.replace(/[^A-Za-z ]/g,'').trim()||'Pune';try{localStorage.setItem('dist',D)}catch(x){}const ke=el;render();el=ke;if(!playing)showAll();if(!$('fDist').value||$('fDist').dataset.auto){$('fDist').value=D;$('fDist').dataset.auto=1;$('fUser').placeholder=V().u}},250)};
+try{const s=localStorage.getItem('dist');if(s){D=s;$('dIn').value=s}}catch(e){}
+$('fDist').value=D;$('fDist').dataset.auto=1;$('fUser').placeholder=V().u;
+$('fDist').oninput=()=>delete $('fDist').dataset.auto;
+new ResizeObserver(()=>{if(S[i].ui){const k=el;render();el=k;if(!playing)showAll()}}).observe(stage.parentElement);
+render();showAll();
+
+/* ---------- form → Google Sheet ---------- */
+const SHEET_URL="";
+const ids=['fName','fRole','fDist','fPhone','fUser','fOpt','cU','cN','cB','cI','cF','cY','cC','fNote'];
+const msg=(cls,html)=>{const m=$('msg');m.className='msg on '+cls;m.innerHTML=html};
+try{const d=JSON.parse(localStorage.getItem('demoForm')||'null');if(d){ids.forEach(k=>{if(d[k]==null)return;const x=$(k);if(x.type=='checkbox')x.checked=!!d[k];else x.value=d[k]});delete $('fDist').dataset.auto;msg('ok','या फोनवरून आधी पाठवलेली नोंद ('+esc(d.date||'')+') उघडली आहे. बदल करून पुन्हा पाठवू शकता.')}}catch(e){}
+function summary(d){return `DEMO नोंद · ${d.fDist}\nनाव: ${d.fName} (${d.fRole})\nयुजरनेम: ${d.fUser} (पर्याय ${d.fOpt})\nनाव/बायो/IG/FB/YT/तपासणी: ${['cU','cN','cB','cI','cF','cY','cC'].map(k=>d[k]?'✓':'✗').join(' ')}\n${d.fNote||''}`}
+function today(){const t=new Date();return `${t.getDate()}/${t.getMonth()+1}/${t.getFullYear()} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`}
+$('f').onsubmit=async e=>{
+ e.preventDefault();
+ const d={};ids.forEach(k=>{const x=$(k);d[k]=x.type=='checkbox'?x.checked:x.value.trim()});
+ if(!d.fName||!d.fDist||!d.fUser){msg('err','कृपया तुमचे नाव, जिल्हा आणि नवीन युजरनेम भरा.');return}
+ d.fUser=d.fUser.replace(/^@/,'').toLowerCase();
+ if(!/^[a-z0-9._]+$/.test(d.fUser)){msg('err','युजरनेममध्ये फक्त छोटी इंग्रजी अक्षरे, आकडे, पूर्णविराम (.) आणि अंडरस्कोअर (_) असावेत.');return}
+ d.date=today();
+ $('send').disabled=true;$('send').textContent='पाठवत आहे…';
+ const wa=`https://wa.me/?text=${encodeURIComponent(summary(d))}`;
+ try{
+  if(!/^https:\/\/script\.google\.com\//.test(SHEET_URL))throw new Error('no endpoint');
+  await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
+  try{localStorage.setItem('demoForm',JSON.stringify(d))}catch(x){}
+  msg('ok',`<b>धन्यवाद! तुमची नोंद जमा झाली.</b> (${esc(d.date)}) · ${esc(d.fDist)} · @${esc(d.fUser)}`);
+ }catch(err){
+  msg('err',`नोंद जमा होऊ शकली नाही (इंटरनेट तपासा आणि पुन्हा प्रयत्न करा). त्याऐवजी हा सारांश पाठवा: <a href="${wa}" target="_blank" rel="noopener">WhatsApp वर पाठवा</a> किंवा hardik@the3m.xyz वर ईमेल करा.`);
+ }
+ $('send').disabled=false;$('send').textContent='नोंद पाठवा';
+};
+}
+</script>
+</body>
+</html>
