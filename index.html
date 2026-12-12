@@ -380,7 +380,7 @@ new ResizeObserver(()=>{if(S[i].ui){const k=el;render();el=k;if(!playing)showAll
 render();showAll();
 
 /* ---------- form → Google Sheet ---------- */
-const SHEET_URL="";
+const SB_URL="https://umcsmxjpavpkoyjduplc.supabase.co",SB_KEY="sb_publishable_e-2TcbA7aHZPCJHk0LR8DA_Hcd7WyWJ";
 const ids=['fName','fRole','fDist','fPhone','fUser','fOpt','cU','cN','cB','cI','cF','cY','cC','fNote'];
 const msg=(cls,html)=>{const m=$('msg');m.className='msg on '+cls;m.innerHTML=html};
 try{const d=JSON.parse(localStorage.getItem('demoForm')||'null');if(d){ids.forEach(k=>{if(d[k]==null)return;const x=$(k);if(x.type=='checkbox')x.checked=!!d[k];else x.value=d[k]});delete $('fDist').dataset.auto;msg('ok','या फोनवरून आधी पाठवलेली नोंद ('+esc(d.date||'')+') उघडली आहे. बदल करून पुन्हा पाठवू शकता.')}}catch(e){}
@@ -396,8 +396,10 @@ $('f').onsubmit=async e=>{
  $('send').disabled=true;$('send').textContent='पाठवत आहे…';
  const wa=`https://wa.me/?text=${encodeURIComponent(summary(d))}`;
  try{
-  if(!/^https:\/\/script\.google\.com\//.test(SHEET_URL))throw new Error('no endpoint');
-  await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
+  const row={district:d.fDist,officer_name:d.fName,role:d.fRole||null,mobile:d.fPhone||null,new_username:d.fUser,option_used:d.fOpt,
+   username_changed:d.cU,name_changed:d.cN,bio_changed:d.cB,instagram_logo:d.cI,facebook_logo:d.cF,youtube_logo:d.cY,final_check:d.cC,comment:d.fNote||null,device_time:d.date};
+  const r=await fetch(SB_URL+'/rest/v1/demo_submissions',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(row)});
+  if(!r.ok)throw new Error('save failed '+r.status);
   try{localStorage.setItem('demoForm',JSON.stringify(d))}catch(x){}
   msg('ok',`<b>धन्यवाद! तुमची नोंद जमा झाली.</b> (${esc(d.date)}) · ${esc(d.fDist)} · @${esc(d.fUser)}`);
  }catch(err){
